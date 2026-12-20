@@ -21,6 +21,7 @@ public struct LibraryView: View {
     @State private var pendingDeletion: Set<Computer.ID> = []
     @State private var showsDeleteConfirmation = false
     #if os(iOS)
+    @State private var showsInputOnly = false
     @State private var presentedSession: RemoteSession?
     @State private var showsSettings = false
     @State private var filesComputer: Computer?
@@ -147,6 +148,9 @@ public struct LibraryView: View {
         }
         #endif
         #if os(iOS)
+        .fullScreenCover(isPresented: $showsInputOnly) {
+            InputOnlyView(computers: model.library.computers.filter { $0.kind.isApple })
+        }
         .fullScreenCover(item: $presentedSession) { session in
             SessionScreen(session: session) {
                 model.sessions.close(session)
@@ -440,6 +444,9 @@ public struct LibraryView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .primaryAction) {
+            #if os(iOS)
+            Button("仅键鼠", systemImage: "keyboard") { showsInputOnly = true }
+            #endif
             Button("Quick Connect", systemImage: "bolt") {
                 showsQuickConnect = true
             }
@@ -712,7 +719,7 @@ private struct EmptyLibraryView: View {
                 .foregroundStyle(.tint)
                 .symbolRenderingMode(.hierarchical)
             VStack(spacing: 8) {
-                Text("Welcome to OpenScreens")
+                Text("Welcome to DuoR")
                     .font(.largeTitle.weight(.semibold))
                     .multilineTextAlignment(.center)
                     .minimumScaleFactor(0.7)

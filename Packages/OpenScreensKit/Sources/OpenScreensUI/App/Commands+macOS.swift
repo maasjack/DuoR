@@ -33,7 +33,7 @@ struct LibraryCommands: Commands {
         }
 
         CommandGroup(replacing: .help) {
-            Link("OpenScreens Help", destination: AppLinks.documentation)
+            Link("DuoR Help", destination: AppLinks.documentation)
             Link("Report an Issue", destination: AppLinks.issues)
             Divider()
             Link("OpenScreens on GitHub", destination: AppLinks.repository)

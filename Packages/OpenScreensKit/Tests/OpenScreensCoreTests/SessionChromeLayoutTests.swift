@@ -5,6 +5,19 @@ import Testing
 
 @Suite("Session chrome layout")
 struct SessionChromeLayoutTests {
+    @Test func manualDeckOnUnfoldedDuo() {
+        let portrait = CGSize(width: 640, height: 760)
+        let landscape = CGSize(width: 760, height: 640)
+        for size in [portrait, landscape] {
+            #expect(HingePosture.usesLaptopDeck(posture: .open, size: size))
+            #expect(!HingePosture.usesLaptopDeck(posture: .folded, size: size))
+            #expect(!HingePosture.usesLaptopDeck(posture: nil, size: size))
+            #expect(!HingePosture.isLaptop(isHalfOpen: false, size: size))
+        }
+        #expect(HingePosture.usesLaptopDeck(posture: .halfOpen, size: portrait))
+        #expect(!HingePosture.usesLaptopDeck(posture: .halfOpen, size: landscape))
+    }
+
     private func insets(_ top: CGFloat, _ left: CGFloat, _ bottom: CGFloat, _ right: CGFloat) -> Viewport.Insets {
         Viewport.Insets(top: top, left: left, bottom: bottom, right: right)
     }

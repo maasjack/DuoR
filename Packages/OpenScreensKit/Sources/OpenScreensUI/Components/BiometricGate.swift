@@ -159,7 +159,7 @@ struct AppLockModifier: ViewModifier {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 44, weight: .light))
                     .foregroundStyle(.secondary)
-                Text("OpenScreens Is Locked")
+                Text("DuoR Is Locked")
                     .font(.title2.weight(.semibold))
                 Button(BiometricGate.unlockTitle) {
                     Task { await unlockIfNeeded() }

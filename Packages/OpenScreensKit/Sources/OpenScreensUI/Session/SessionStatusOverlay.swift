@@ -162,7 +162,7 @@ private struct FailureCard: View {
                 // app off the local network, which would explain this too:
                 // a computer on it never answers.
                 VStack(spacing: 6) {
-                    Text("OpenScreens is not allowed to use your local network, so it cannot reach computers on it.")
+                    Text("DuoR is not allowed to use your local network, so it cannot reach computers on it.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
@@ -273,7 +273,7 @@ struct LoginWindowCard: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Log In to \(computer.displayName)?")
                         .font(.headline)
-                    Text("It's asking for a password. OpenScreens can type the one you signed in with and press Return.")
+                    Text("It's asking for a password. DuoR can type the one you signed in with and press Return.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
@@ -378,16 +378,16 @@ struct HostKeyCard: View {
         if prompt.keyHasChanged {
             switch prompt.subject {
             case .sshServer:
-                return String(localized: "\(server) is not presenting the key OpenScreens trusted before. Someone may be intercepting the connection, or the server was set up again. Continue only if you know why the key changed.")
+                return String(localized: "\(server) is not presenting the key DuoR trusted before. Someone may be intercepting the connection, or the server was set up again. Continue only if you know why the key changed.")
             case .certificate:
-                return String(localized: "\(server) is not presenting the certificate OpenScreens trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the certificate changed.")
+                return String(localized: "\(server) is not presenting the certificate DuoR trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the certificate changed.")
             case .serverKey:
-                return String(localized: "\(server) is not presenting the key OpenScreens trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the key changed.")
+                return String(localized: "\(server) is not presenting the key DuoR trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the key changed.")
             }
         }
         switch prompt.subject {
         case .sshServer:
-            return String(localized: "OpenScreens has not connected to \(server) before. To be sure it is the right server, compare this fingerprint with the one the server reports for its \(prompt.keyType) key.")
+            return String(localized: "DuoR has not connected to \(server) before. To be sure it is the right server, compare this fingerprint with the one the server reports for its \(prompt.keyType) key.")
         case .certificate:
             return String(localized: "\(server) encrypts the connection with a certificate of its own, which no authority has signed. To be sure it is the right computer, compare this with the certificate's SHA-256 fingerprint there.")
         case .serverKey:
@@ -432,6 +432,10 @@ private struct CredentialCard: View {
 
     private enum Field {
         case username, password
+    }
+
+    private var canRemember: Bool {
+        session.isSaved || (!isForTunnel && session.canRememberLocalLogin)
     }
 
     private var isForTunnel: Bool {
@@ -505,8 +509,11 @@ private struct CredentialCard: View {
                     .credentialField()
             }
 
-            if session.isSaved {
-                Toggle("Remember this password", isOn: $remember)
+            if canRemember {
+                Toggle(isOn: $remember) {
+                    if session.isSaved { Text("Remember this password") }
+                    else { Text("Save this computer and remember the password") }
+                }
                     .font(.callout)
                     #if os(macOS)
                     .toggleStyle(.checkbox)
@@ -538,7 +545,7 @@ private struct CredentialCard: View {
         session.submitCredentials(
             username: prompt.asksForUsername ? username : "",
             password: password,
-            remember: remember && session.isSaved)
+            remember: remember && canRemember)
     }
 }
 

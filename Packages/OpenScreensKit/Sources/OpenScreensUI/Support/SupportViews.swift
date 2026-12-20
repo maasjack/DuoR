@@ -104,7 +104,7 @@ struct SupportCard: View {
     }
 
     private var title: LocalizedStringKey {
-        showing == .question ? "OpenScreens is free and open source" : "Thank you"
+        showing == .question ? "DuoR is free and open source" : "Thank you"
     }
 
     private var detail: LocalizedStringKey {

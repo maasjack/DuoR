@@ -24,7 +24,7 @@ struct NearbyContent: View {
             ContentUnavailableView {
                 Label("Local Network Access Is Off", systemImage: "network.slash")
             } description: {
-                Text("OpenScreens needs access to your local network to find computers on it. You can still connect by typing an address.")
+                Text("DuoR needs access to your local network to find computers on it. You can still connect by typing an address.")
             } actions: {
                 Button("Open Settings") {
                     SystemSettings.openLocalNetworkPrivacy()

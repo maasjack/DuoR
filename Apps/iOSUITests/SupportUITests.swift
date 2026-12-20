@@ -28,7 +28,7 @@ final class SupportUITests: XCTestCase {
 
     private var starButton: XCUIElement { app.buttons["Star on GitHub"] }
     private var notNowButton: XCUIElement { app.buttons["Not Now"] }
-    private var question: XCUIElement { app.staticTexts["OpenScreens is free and open source"] }
+    private var question: XCUIElement { app.staticTexts["DuoR is free and open source"] }
     private var thanks: XCUIElement { app.staticTexts["Thank you"] }
 
     func testNotNowPutsTheQuestionAwayAndLeavesTheLibrary() throws {

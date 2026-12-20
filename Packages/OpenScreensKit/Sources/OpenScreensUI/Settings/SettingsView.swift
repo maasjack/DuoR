@@ -134,7 +134,7 @@ struct GeneralSettingsPane: View {
                 }
                 Toggle("Show Nearby Computers", isOn: $settings.showsNearbyComputers)
                 #if os(macOS)
-                Toggle("Show OpenScreens in the Menu Bar", isOn: $settings.showsMenuBarItem)
+                Toggle("Show DuoR in the Menu Bar", isOn: $settings.showsMenuBarItem)
                 #endif
             }
 
@@ -183,7 +183,7 @@ struct GeneralSettingsPane: View {
             } header: {
                 Text("Local MCP Server")
             } footer: {
-                Text("Listens on localhost (127.0.0.1) only so local tools can list, search, add and edit computers or open sessions. Passwords never leave OpenScreens, and requests are refused while the app is locked.")
+                Text("Listens on localhost (127.0.0.1) only so local tools can list, search, add and edit computers or open sessions. Passwords never leave DuoR, and requests are refused while the app is locked.")
             }
             #endif
         }
@@ -515,7 +515,7 @@ struct PrivacySettingsPane: View {
             } header: {
                 Text("Backup")
             } footer: {
-                Text("Backups contain your computers and their settings, never passwords. OpenScreens also keeps a daily automatic backup on this device.")
+                Text("Backups contain your computers and their settings, never passwords. DuoR also keeps a daily automatic backup on this device.")
             }
 
             Section {
@@ -530,7 +530,7 @@ struct PrivacySettingsPane: View {
             isPresented: $isExporting,
             document: exportDocument,
             contentType: .json,
-            defaultFilename: String(localized: "OpenScreens Library")
+            defaultFilename: String(localized: "DuoR Library")
         ) { _ in }
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.json]) { result in
             guard case .success(let url) = result else { return }
@@ -539,7 +539,7 @@ struct PrivacySettingsPane: View {
             do {
                 try model.library.importBackup(Data(contentsOf: url), strategy: .merge)
             } catch {
-                importError = String(localized: "That file is not an OpenScreens library backup.")
+                importError = String(localized: "That file is not a DuoR library backup.")
             }
         }
         .alert("Couldn't Import", isPresented: Binding(
@@ -622,7 +622,7 @@ struct AboutPane: View {
             Section {
                 VStack(spacing: 8) {
                     AppIconImage(size: 72)
-                    Text("OpenScreens")
+                    Text("DuoR")
                         .font(.title2.weight(.semibold))
                     Text(version)
                         .font(.callout)
@@ -665,7 +665,7 @@ struct AboutPane: View {
             } header: {
                 Text("Acknowledgements")
             } footer: {
-                Text("OpenScreens is released under the GNU General Public License, version 3 or later. It is an independent project and is not affiliated with Apple Inc. or any other remote-desktop vendor.")
+                Text("DuoR is released under the GNU General Public License, version 3 or later. It is an independent project and is not affiliated with Apple Inc. or any other remote-desktop vendor.")
             }
         }
         .formStyle(.grouped)

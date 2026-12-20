@@ -148,12 +148,18 @@ struct SessionScreen: View {
         }
     }
 
+    // Only a hinge report identifies an unfolded Duo. Ordinary phones
+    // and iPads keep their compact trackpad deck.
+    private func usesLaptopDeck(_ size: CGSize) -> Bool {
+        HingePosture.usesLaptopDeck(posture: bridge.hingePosture, size: size)
+    }
+
     /// The session on the phone's own screen, with the deck under it when
     /// there is one.
     private var onPhone: some View {
         GeometryReader { geometry in
             let deckVisible = showsDeck(in: geometry.size)
-            let deckIsLaptop = deckVisible && isLaptopLike(geometry.size)
+            let deckIsLaptop = deckVisible && usesLaptopDeck(geometry.size)
             let deckHeight = deckVisible
                 ? deckHeight(in: geometry.size, safeArea: geometry.safeAreaInsets) : 0
 
@@ -239,7 +245,7 @@ struct SessionScreen: View {
     }
 
     private func deckHeight(in size: CGSize, safeArea: EdgeInsets) -> CGFloat {
-        if isLaptopLike(size) {
+        if usesLaptopDeck(size) {
             // The fold runs across the middle of the screen, which is not
             // the middle of the part the system keeps clear: the two ends of
             // the screen keep different amounts back. So the half below it
@@ -556,7 +562,13 @@ struct SessionControls: View {
         }
         .sensoryFeedback(.selection, trigger: session.settings.touchInput)
 
-        ToolbarButton("Trackpad Deck", systemName: "rectangle.bottomhalf.inset.filled", isActive: deckIsOut) {
+        let unfolded = bridge.hingePosture == .open
+        ToolbarButton(
+            unfolded ? "Keyboard and Trackpad" : "Trackpad Deck",
+            systemName: unfolded ? "laptopcomputer" : "rectangle.bottomhalf.inset.filled",
+            isActive: deckIsOut
+        ) {
+            if unfolded && !deckIsOut && bridge.isKeyboardVisible { bridge.hideKeyboard() }
             onToggleDeck()
         }
 

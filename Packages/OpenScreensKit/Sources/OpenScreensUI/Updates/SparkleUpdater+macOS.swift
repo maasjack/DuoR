@@ -51,6 +51,9 @@ final class SparkleUpdater: NSObject, UpdateEngine {
         self.model = model
         super.init()
 
+        // DuoR has no release feed. Never offer an upstream binary as a fork update.
+        guard Bundle.main.object(forInfoDictionaryKey: "SUFeedURL") != nil else { return }
+
         // Trying an update out is the one reason to update such a run.
         guard !isIsolated || Self.feedOverride != nil else { return }
         #if DEBUG
@@ -65,7 +68,7 @@ final class SparkleUpdater: NSObject, UpdateEngine {
         } catch {
             // Without a feed or a key in its Info.plist the app cannot be
             // updated, and then it offers nothing to do with updates.
-            NSLog("OpenScreens cannot update itself: %@", error.localizedDescription)
+            NSLog("DuoR cannot update itself: %@", error.localizedDescription)
             return
         }
         self.updater = updater
@@ -245,7 +248,7 @@ final class SparkleUpdater: NSObject, UpdateEngine {
             // Nothing to choose where the app went on by itself.
             guard let self, self.choice != nil else { return }
             let sheetIsUp = NSApp.windows.contains { $0.attachedSheet != nil }
-            NSLog("OpenScreens update trial: choosing to install; the sheet is %@", sheetIsUp ? "up" : "not up")
+            NSLog("DuoR update trial: choosing to install; the sheet is %@", sheetIsUp ? "up" : "not up")
             self.model.install()
         }
     }

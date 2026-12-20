@@ -1,9 +1,8 @@
 name: CI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: workflow_dispatch
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -36,14 +35,14 @@ jobs:
       - name: Build the Mac app
         run: >
           xcodebuild build
-          -project OpenScreens.xcodeproj
-          -scheme "OpenScreens"
+          -project DuoR.xcodeproj
+          -scheme "DuoR"
           -destination "platform=macOS"
           CODE_SIGNING_ALLOWED=NO
       - name: Build the iPhone and iPad app
         run: >
           xcodebuild build
-          -project OpenScreens.xcodeproj
-          -scheme "OpenScreens iOS"
+          -project DuoR.xcodeproj
+          -scheme "DuoR iOS"
           -destination "generic/platform=iOS Simulator"
           CODE_SIGNING_ALLOWED=NO

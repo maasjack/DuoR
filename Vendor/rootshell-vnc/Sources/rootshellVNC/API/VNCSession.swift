@@ -3713,6 +3713,16 @@ public final class VNCSession {
         startLoginPasswordSendWatchdog()
     }
 
+    /// Re-prime the current display without restarting the connection.
+    public func refreshInitialPicture() async {
+        guard connectionState.isConnected, let transport = transportSession else { return }
+        if isHighPerformanceMode {
+            await transport.requestVideoKeyframe()
+        } else {
+            try? await transport.requestFramebufferUpdate(incremental: false)
+        }
+    }
+
     private func requestLoginPasswordKeyframe(reason: String) {
         guard isHighPerformanceMode, let transport = transportSession else {
             return

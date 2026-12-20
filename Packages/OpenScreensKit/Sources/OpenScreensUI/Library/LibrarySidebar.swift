@@ -101,7 +101,7 @@ struct LibrarySidebar: View {
         .onChange(of: model.showsTailscale) { _, shows in
             if !shows, filter == .tailscale { filter = .all }
         }
-        .navigationTitle("OpenScreens")
+        .navigationTitle("DuoR")
         .alert("New Group", isPresented: $showsNewGroup) {
             TextField("Name", text: $groupName)
             Button("Create") {

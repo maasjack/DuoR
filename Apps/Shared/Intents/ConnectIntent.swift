@@ -143,7 +143,7 @@ enum QuickConnectError: Error, CustomLocalizedStringResourceConvertible {
     case invalidAddress
 
     var localizedStringResource: LocalizedStringResource {
-        "That doesn't look like an address OpenScreens can connect to."
+        "That doesn't look like an address DuoR can connect to."
     }
 }
 

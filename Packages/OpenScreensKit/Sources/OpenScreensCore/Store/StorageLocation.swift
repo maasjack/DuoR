@@ -3,7 +3,7 @@ import Foundation
 /// Where OpenScreens keeps its files.
 public enum StorageLocation {
     /// App group shared with the widget and intents on iOS.
-    public static let appGroupID = "group.com.burakgon.openscreens"
+    public static let appGroupID = "group.com.maasjack.duor"
 
     /// Environment variable naming a directory to keep all app data in.
     ///

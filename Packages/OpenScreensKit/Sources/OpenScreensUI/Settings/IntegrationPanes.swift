@@ -59,7 +59,7 @@ struct TailscaleSettingsPane: View {
                 } header: {
                     Text("Tailscale API")
                 } footer: {
-                    Text("An access token lets OpenScreens read the list of devices in your tailnet, and nothing else is asked of it. Leave the tailnet as “-” to use the one the token belongs to. Access tokens expire after at most 90 days; an OAuth client does not.")
+                    Text("An access token lets DuoR read the list of devices in your tailnet, and nothing else is asked of it. Leave the tailnet as “-” to use the one the token belongs to. Access tokens expire after at most 90 days; an OAuth client does not.")
                 }
 
                 Section {
@@ -262,7 +262,7 @@ struct SSHKeysSettingsPane: View {
                 if hostsProblem == nil {
                     Text("SSH servers whose keys you chose to trust. Forget one to be shown its key again the next time you connect.")
                 } else {
-                    Text("Without this list OpenScreens cannot tell whether a server's key has changed, so it will not connect over SSH. A new list starts empty: you are shown each server's key again the next time you connect, and should check it as you did the first time. The old list is kept as a file beside the new one.")
+                    Text("Without this list DuoR cannot tell whether a server's key has changed, so it will not connect over SSH. A new list starts empty: you are shown each server's key again the next time you connect, and should check it as you did the first time. The old list is kept as a file beside the new one.")
                 }
             }
 
@@ -285,7 +285,7 @@ struct SSHKeysSettingsPane: View {
                 if computersProblem == nil {
                     Text("Computers whose screen sharing protects itself with a certificate or a key of its own, as VNC servers on Linux, Windows and Raspberry Pi do, and which you chose to trust. Forget one to be shown its fingerprint again the next time you connect.")
                 } else {
-                    Text("Without this list OpenScreens cannot tell whether one of these computers has changed its certificate or key, so it will not connect to them. A new list starts empty, and the old one is kept as a file beside it.")
+                    Text("Without this list DuoR cannot tell whether one of these computers has changed its certificate or key, so it will not connect to them. A new list starts empty, and the old one is kept as a file beside it.")
                 }
             }
         }
@@ -316,7 +316,7 @@ struct SSHKeysSettingsPane: View {
             Button("Cancel", role: .cancel) {}
         } message: { purpose in
             if case .newKey = purpose {
-                Text("OpenScreens creates an Ed25519 key and keeps it in your keychain.")
+                Text("DuoR creates an Ed25519 key and keeps it in your keychain.")
             }
         }
         .alert(

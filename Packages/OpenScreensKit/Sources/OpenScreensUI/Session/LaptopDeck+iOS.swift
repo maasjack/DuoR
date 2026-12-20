@@ -4,16 +4,13 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
-/// The lower half of a foldable stood up half open, made into the lower half
-/// of a MacBook: a keyboard laid out the way a Mac's is, and a trackpad
-/// under it.
-///
-/// Half open, the picture has stopped above the crease, the half lying on
-/// the table has nothing of the desktop on it, and a hand resting there is
-/// where a laptop puts its keyboard and trackpad. Held any other way, the
-/// trackpad deck is what the toolbar brings out.
+/// Lower screen controls, automatic in laptop posture and available
+/// from the toolbar when the Duo is flat.
 struct LaptopDeck: View {
     let session: RemoteSession
+    @State private var grid = false
+    @State private var expanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     /// What the keys are holding down on the remote computer.
     @State private var input: LaptopKeyboardInput
@@ -26,26 +23,32 @@ struct LaptopDeck: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            // Clear of the crease, which is no place for a key: the screen
-            // bends there, and a finger reaching for it lands on the other
-            // half as often as not.
-            let creaseMargin = max(size.height * 0.07, 28)
+            let creaseMargin: CGFloat = 6
+            let controlHeight = max(0, size.height - 50)
             // Keys about as tall as they are wide, as on a MacBook, and the
             // keyboard centred when the screen is wider than that.
             let availableWidth = max(size.width - 24, 0)
-            let keyboardHeight = min(size.height * 0.5, availableWidth / 2.8)
+            let keyboardHeight = min(controlHeight * 0.54, availableWidth / 2.8)
             let keyboardWidth = min(availableWidth, keyboardHeight * 4)
 
             VStack(spacing: 0) {
-                Spacer(minLength: 0)
-                    .frame(height: creaseMargin)
+                WindowBar(session: session, grid: $grid, overviewHeight: max(0, controlHeight - 10))
+                    .padding(.top, 6)
+                    .zIndex(2)
                 LaptopKeyboard(session: session, input: input)
                     .frame(width: keyboardWidth, height: keyboardHeight)
-                // Everything under the keys is the trackpad, from one edge to
-                // the other and down to the bottom of the screen, though only
-                // the middle of it is drawn as one: a thumb that wanders off
-                // the drawn pad should not stop moving the pointer.
-                LaptopTrackpad(width: keyboardWidth * 0.5)
+                    .rotation3DEffect(
+                        .degrees(expanded && !reduceMotion ? -95 : 0),
+                        axis: (x: 1, y: 0, z: 0), anchor: .top, perspective: 0.55)
+                    .offset(y: expanded ? -keyboardHeight : 0)
+                    .opacity(expanded ? 0 : 1)
+                    .allowsHitTesting(!expanded && !grid)
+                    .accessibilityHidden(expanded || grid)
+                    .padding(.top, creaseMargin)
+                    .frame(height: expanded ? 0 : creaseMargin + keyboardHeight, alignment: .top)
+                    .clipped()
+
+                LaptopTrackpad(width: expanded ? availableWidth : keyboardWidth * 0.5)
                     .padding(.top, 12)
                     .padding(.bottom, 16)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -53,8 +56,29 @@ struct LaptopDeck: View {
                         LaptopTrackpadSurface(session: session)
                             .ignoresSafeArea(edges: .bottom)
                     }
+                    .overlay(alignment: .bottomTrailing) {
+                        Button {
+                            input.releaseAll()
+                            withAnimation(reduceMotion ? nil : .smooth(duration: 0.48)) {
+                                expanded.toggle()
+                            }
+                        } label: {
+                            Image(systemName: expanded
+                                ? "arrow.down.right.and.arrow.up.left"
+                                : "arrow.up.left.and.arrow.down.right")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(.blue, in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(expanded ? Text("Restore Keyboard") : Text("Expand Trackpad"))
+                        .padding(.trailing, expanded ? 24 : max(12, (size.width - keyboardWidth * 0.5) / 4 - 22))
+                        .padding(.bottom, expanded ? 28 : max(0, (controlHeight - creaseMargin - keyboardHeight - 44) / 2))
+                    }
             }
             .frame(width: size.width, height: size.height)
+            .onChange(of: grid) { _, shown in if shown { input.releaseAll() } }
         }
         .background(alignment: .top) {
             LaptopBody()
@@ -88,8 +112,8 @@ private struct LaptopBody: View {
 // MARK: - The keyboard
 
 /// A MacBook's ANSI keyboard.
-private struct LaptopKeyboard: View {
-    let session: RemoteSession
+struct LaptopKeyboard: View {
+    let session: any DeckKeyboardTarget
     let input: LaptopKeyboardInput
 
     private static let gap: CGFloat = 5
@@ -191,7 +215,7 @@ private struct LaptopKeyboard: View {
             (input.isOn(modifier),
              input.isOn(modifier) && input.modifiersAreLocked
                 && session.latchedModifiers.contains(modifier.modifier),
-             modifier.modifier.title(of: modifier.modifier, on: session.computer.kind))
+             modifier.modifier.title(of: modifier.modifier, on: session.keyboardKind))
         case .fn: (input.fnIsOn, false, String(localized: "Function (key)", defaultValue: "Function", comment: "The fn key of a keyboard, as VoiceOver names it."))
         case .capsLock: (input.capsLockIsOn, false, String(localized: "Caps Lock"))
         default: (false, false, title(of: key))
@@ -444,7 +468,6 @@ private struct LaptopTrackpad: View {
                     .strokeBorder(Color.black.opacity(0.35), lineWidth: 1)
             }
             .frame(width: width)
-            .frame(maxHeight: width * 0.7)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

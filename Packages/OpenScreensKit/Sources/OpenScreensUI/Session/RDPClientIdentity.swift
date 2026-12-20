@@ -19,7 +19,7 @@ enum RDPClientIdentity {
         let name = UIDevice.current.name
         #endif
         let trimmed = name.trimmingCharacters(in: .whitespaces)
-        return String((trimmed.isEmpty ? "OpenScreens" : trimmed).prefix(15))
+        return String((trimmed.isEmpty ? "DuoR" : trimmed).prefix(15))
     }
 
     /// The Windows keyboard layout (a KLID) nearest the one in use here.

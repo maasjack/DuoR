@@ -38,7 +38,7 @@
 			containerPortal = F0B2FF0D5B099A65047FBF0D /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = DFD5A882D62A986B4C60E02E;
-			remoteInfo = "OpenScreens iOS";
+			remoteInfo = "DuoR iOS";
 		};
 /* End PBXContainerItemProxy section */
 
@@ -54,14 +54,14 @@
 		75CD210FDF59A5BDC4D63C89 /* OpenScreens.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenScreens.entitlements; sourceTree = "<group>"; };
 		89A76B607EEA613512764E6A /* SupportUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportUITests.swift; sourceTree = "<group>"; };
 		93BE105A91D0B8EA596D1134 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
-		9435DCF3227A4B7B8F8D2DB7 /* OpenScreens.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OpenScreens.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		9435DCF3227A4B7B8F8D2DB7 /* DuoR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoR.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		98E870A4338DEB424CCC0C5E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9D1B1FE9A421BC617637517E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		9E7349B5B05A9A64AABCEBCF /* OpenScreensApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenScreensApp.swift; sourceTree = "<group>"; };
-		A0937001AED5B5953955D719 /* OpenScreens iOS UITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = "OpenScreens iOS UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A0937001AED5B5953955D719 /* DuoR iOS UITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "DuoR iOS UITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		B38BF83644E851B10DD4C16D /* SessionUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionUITests.swift; sourceTree = "<group>"; };
-		C745C133F3E103C9B3E9DC77 /* OpenScreens iOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = "OpenScreens iOS.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		DFBFEF18A160FF6EB209740A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C745C133F3E103C9B3E9DC77 /* DuoR.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DuoR.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		DFBFEF18A160FF6EB209740A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		E2BF213BE8A90354C517D92D /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
 		EEC6DFC7177B27E13751098A /* ConnectIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectIntent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -188,9 +188,9 @@
 		E590E3626B8B9DBF84E51413 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				A0937001AED5B5953955D719 /* OpenScreens iOS UITests.xctest */,
-				C745C133F3E103C9B3E9DC77 /* OpenScreens iOS.app */,
-				9435DCF3227A4B7B8F8D2DB7 /* OpenScreens.app */,
+				A0937001AED5B5953955D719 /* DuoR iOS UITests.xctest */,
+				C745C133F3E103C9B3E9DC77 /* DuoR.app */,
+				9435DCF3227A4B7B8F8D2DB7 /* DuoR.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -198,9 +198,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		AC105D4899BDD195609106D3 /* OpenScreens iOS UITests */ = {
+		AC105D4899BDD195609106D3 /* DuoR iOS UITests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 5962A5C889F197CF2EAD1D76 /* Build configuration list for PBXNativeTarget "OpenScreens iOS UITests" */;
+			buildConfigurationList = 5962A5C889F197CF2EAD1D76 /* Build configuration list for PBXNativeTarget "DuoR iOS UITests" */;
 			buildPhases = (
 				38EB4F700558586D6FEA77BC /* Sources */,
 				FABAA7378A149EE35AD5D410 /* Frameworks */,
@@ -210,17 +210,17 @@
 			dependencies = (
 				96843C66719786545FAA10FB /* PBXTargetDependency */,
 			);
-			name = "OpenScreens iOS UITests";
+			name = "DuoR iOS UITests";
 			packageProductDependencies = (
 				A88694B4833703268CD9139F /* RFBTestServer */,
 			);
-			productName = "OpenScreens iOS UITests";
-			productReference = A0937001AED5B5953955D719 /* OpenScreens iOS UITests.xctest */;
+			productName = "DuoR iOS UITests";
+			productReference = A0937001AED5B5953955D719 /* DuoR iOS UITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		CBC80993B877F70B11D25A27 /* OpenScreens */ = {
+		CBC80993B877F70B11D25A27 /* DuoR */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FB87AF73D8251B2190CA582D /* Build configuration list for PBXNativeTarget "OpenScreens" */;
+			buildConfigurationList = FB87AF73D8251B2190CA582D /* Build configuration list for PBXNativeTarget "DuoR" */;
 			buildPhases = (
 				5A25FA7C00D62280DD6E5594 /* Sources */,
 				6446C290DB909715BD362120 /* Resources */,
@@ -230,18 +230,18 @@
 			);
 			dependencies = (
 			);
-			name = OpenScreens;
+			name = DuoR;
 			packageProductDependencies = (
 				6CBFB62E94001AE5A77A8AB6 /* OpenScreensUI */,
 				884B9F3B2A26D3803168967C /* OpenScreensCore */,
 			);
-			productName = OpenScreens;
-			productReference = 9435DCF3227A4B7B8F8D2DB7 /* OpenScreens.app */;
+			productName = DuoR;
+			productReference = 9435DCF3227A4B7B8F8D2DB7 /* DuoR.app */;
 			productType = "com.apple.product-type.application";
 		};
-		DFD5A882D62A986B4C60E02E /* OpenScreens iOS */ = {
+		DFD5A882D62A986B4C60E02E /* DuoR iOS */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 21C2DFE007CFAF713B2EEDE9 /* Build configuration list for PBXNativeTarget "OpenScreens iOS" */;
+			buildConfigurationList = 21C2DFE007CFAF713B2EEDE9 /* Build configuration list for PBXNativeTarget "DuoR iOS" */;
 			buildPhases = (
 				ED47B4CD6B699DE413BEDB1A /* Sources */,
 				996A74BEC5A8BB8835E0EFA4 /* Resources */,
@@ -251,13 +251,13 @@
 			);
 			dependencies = (
 			);
-			name = "OpenScreens iOS";
+			name = "DuoR iOS";
 			packageProductDependencies = (
 				1D356AC75D4B187F24937B11 /* OpenScreensUI */,
 				EAEF0BF6A02CC4E68BB2097E /* OpenScreensCore */,
 			);
-			productName = "OpenScreens iOS";
-			productReference = C745C133F3E103C9B3E9DC77 /* OpenScreens iOS.app */;
+			productName = "DuoR iOS";
+			productReference = C745C133F3E103C9B3E9DC77 /* DuoR.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -281,7 +281,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0F21CEF49E6007823A074EB3 /* Build configuration list for PBXProject "OpenScreens" */;
+			buildConfigurationList = 0F21CEF49E6007823A074EB3 /* Build configuration list for PBXProject "DuoR" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -299,9 +299,9 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				CBC80993B877F70B11D25A27 /* OpenScreens */,
-				DFD5A882D62A986B4C60E02E /* OpenScreens iOS */,
-				AC105D4899BDD195609106D3 /* OpenScreens iOS UITests */,
+				CBC80993B877F70B11D25A27 /* DuoR */,
+				DFD5A882D62A986B4C60E02E /* DuoR iOS */,
+				AC105D4899BDD195609106D3 /* DuoR iOS UITests */,
 			);
 		};
 /* End PBXProject section */
@@ -368,7 +368,7 @@
 /* Begin PBXTargetDependency section */
 		96843C66719786545FAA10FB /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = DFD5A882D62A986B4C60E02E /* OpenScreens iOS */;
+			target = DFD5A882D62A986B4C60E02E /* DuoR iOS */;
 			targetProxy = 7CE41345F2FE23BAD4F1FC4F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -385,7 +385,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID)";
-				PRODUCT_NAME = OpenScreens;
+				PRODUCT_NAME = DuoR;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -461,7 +461,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID).uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "OpenScreens iOS";
+				TEST_TARGET_NAME = "DuoR iOS";
 			};
 			name = Debug;
 		};
@@ -538,7 +538,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID)";
-				PRODUCT_NAME = OpenScreens;
+				PRODUCT_NAME = DuoR;
 				SDKROOT = macosx;
 			};
 			name = Debug;
@@ -554,7 +554,7 @@
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID)";
-				PRODUCT_NAME = OpenScreens;
+				PRODUCT_NAME = DuoR;
 				SDKROOT = iphoneos;
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
@@ -576,7 +576,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID).uitests";
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
-				TEST_TARGET_NAME = "OpenScreens iOS";
+				TEST_TARGET_NAME = "DuoR iOS";
 			};
 			name = Release;
 		};
@@ -592,7 +592,7 @@
 					"@executable_path/../Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "$(OPENSCREENS_BUNDLE_ID)";
-				PRODUCT_NAME = OpenScreens;
+				PRODUCT_NAME = DuoR;
 				SDKROOT = macosx;
 			};
 			name = Release;
@@ -600,7 +600,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		0F21CEF49E6007823A074EB3 /* Build configuration list for PBXProject "OpenScreens" */ = {
+		0F21CEF49E6007823A074EB3 /* Build configuration list for PBXProject "DuoR" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				A3799C928A9574F209943256 /* Debug */,
@@ -609,7 +609,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		21C2DFE007CFAF713B2EEDE9 /* Build configuration list for PBXNativeTarget "OpenScreens iOS" */ = {
+		21C2DFE007CFAF713B2EEDE9 /* Build configuration list for PBXNativeTarget "DuoR iOS" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				24C01A35A022375921496861 /* Debug */,
@@ -618,7 +618,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		5962A5C889F197CF2EAD1D76 /* Build configuration list for PBXNativeTarget "OpenScreens iOS UITests" */ = {
+		5962A5C889F197CF2EAD1D76 /* Build configuration list for PBXNativeTarget "DuoR iOS UITests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7A57CC92D67A6FCA316B4C26 /* Debug */,
@@ -627,7 +627,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FB87AF73D8251B2190CA582D /* Build configuration list for PBXNativeTarget "OpenScreens" */ = {
+		FB87AF73D8251B2190CA582D /* Build configuration list for PBXNativeTarget "DuoR" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				B5F2DF7DA34BBB05692DB7FA /* Debug */,

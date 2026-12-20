@@ -4,6 +4,22 @@ import Observation
 import OpenScreensCore
 import SwiftUI
 
+@MainActor protocol DeckKeyboardTarget: AnyObject {
+    var latchedModifiers: KeyModifiers { get set }
+    var modifiersAreLocked: Bool { get set }
+    var hapticsEnabled: Bool { get }
+    var keyboardKind: ComputerKind { get }
+    func hardwareModifier(_ key: ModifierKey, down: Bool)
+    func hardwareKeyDown(_ stroke: KeyStroke)
+    func hardwareKeyUp(key: Int)
+    func hardwareCapsLock(isOn: Bool)
+    func toggleLatched(_ modifier: KeyModifiers)
+}
+
+extension RemoteSession: DeckKeyboardTarget {
+    var keyboardKind: ComputerKind { computer.kind }
+}
+
 // The laptop deck's keyboard, apart from how it is drawn: what each key
 // sends, and which keys and modifiers are down. It is not tied to iOS so
 // that the tests, which run on a Mac, can type on it.
@@ -81,7 +97,7 @@ struct LaptopKey: Identifiable {
 @MainActor
 @Observable
 final class LaptopKeyboardInput {
-    private let session: RemoteSession
+    private let session: any DeckKeyboardTarget
 
     /// Modifier keys a finger is on.
     private(set) var heldModifiers: Set<ModifierKey> = []
@@ -103,7 +119,7 @@ final class LaptopKeyboardInput {
     /// a ⌘-click on the trackpad perhaps, and not tapped.
     private static let longestTap: TimeInterval = 0.35
 
-    init(session: RemoteSession) {
+    init(session: any DeckKeyboardTarget) {
         self.session = session
     }
 

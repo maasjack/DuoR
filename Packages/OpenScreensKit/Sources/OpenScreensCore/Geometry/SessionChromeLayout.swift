@@ -200,6 +200,13 @@ public struct InnerDisplayLayout {
 
 /// How a folding device is being held.
 public enum HingePosture {
+    /// Choose the layout independently of automatic presentation. A nil
+    /// hinge report belongs to ordinary phones and tablets.
+    public static func usesLaptopDeck(posture: DevicePosture?, size: CGSize) -> Bool {
+        posture == .open || isLaptop(isHalfOpen: posture == .halfOpen, size: size)
+    }
+
+
     /// Whether a hinge is open the way a laptop's is, with one half of the
     /// screen to lay flat and the other to stand up.
     ///

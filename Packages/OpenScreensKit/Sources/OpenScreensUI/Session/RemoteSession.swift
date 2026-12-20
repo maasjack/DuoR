@@ -472,6 +472,9 @@ public final class RemoteSession: Identifiable {
         canvasBridge.canvas?.cancelFingers()
         #endif
         devicePosture = posture
+        #if os(iOS)
+        if isConnected { scheduleCoverRecovery() }
+        #endif
         // Only a posture that wants a desktop of another size has anything to
         // ask the remote computer for again. Touch mode and the deck are
         // answered here and now.
@@ -628,6 +631,16 @@ public final class RemoteSession: Identifiable {
         connect(username: username.isEmpty ? nil : username, password: saved ?? "", remember: false)
     }
 
+    // A quick LAN login becomes a saved computer only after authentication.
+    var canRememberLocalLogin: Bool {
+        guard !computer.ssh.isEnabled else { return false }
+        switch computer.origin {
+        case .bonjour: return true
+        case .manual: return LocalLogin.isLocalHost(computer.host)
+        case .tailscale: return false
+        }
+    }
+
     /// Continues after the user has answered a credential prompt.
     public func submitCredentials(username: String, password: String, remember: Bool) {
         let trimmed = username.trimmingCharacters(in: .whitespaces)
@@ -638,7 +651,7 @@ public final class RemoteSession: Identifiable {
             let effectiveUsername = prompt.asksForUsername ? trimmed : prompt.username
             let user = effectiveUsername.isEmpty ? nil : effectiveUsername
             if !isSaved { quickCredentials = (user, password) }
-            connect(username: user, password: password, remember: isSaved && remember)
+            connect(username: user, password: password, remember: remember && (isSaved || canRememberLocalLogin))
         case .secureTunnel:
             enteredTunnelCredentials = (trimmed.isEmpty ? prompt.username : trimmed, password, isSaved && remember)
             if let pending = pendingCredentials {
@@ -676,6 +689,20 @@ public final class RemoteSession: Identifiable {
             try? await Task.sleep(for: .milliseconds(80))
         }
         guard !Task.isCancelled, !hasEnded else { return }
+        #if os(iOS)
+        if devicePosture == .folded {
+            // Cover safe areas can arrive after the first nonzero bounds.
+            var previous = lastViewSize
+            for _ in 0..<5 {
+                try? await Task.sleep(for: .milliseconds(55))
+                guard !Task.isCancelled, !wasStarted, !hasEnded else { return }
+                guard devicePosture == .folded else { break }
+                canvasBridge.canvas?.layoutIfNeeded()
+                if previous == lastViewSize, previous.width > 1, previous.height > 1 { break }
+                previous = lastViewSize
+            }
+        }
+        #endif
         startIfNeverStarted()
     }
 
@@ -1201,6 +1228,7 @@ public final class RemoteSession: Identifiable {
                 lock = combination(keysym: Keysym.character("q"), modifiers: [.control, .command])
             }
         }
+        coverRecovery?.cancel()
         hasEnded = true
         quickCredentials = nil
         pendingCredentials = nil
@@ -1249,6 +1277,7 @@ public final class RemoteSession: Identifiable {
             didRunConnectActions = true
             didConnect()
         case .failed, .disconnected:
+            coverRecovery?.cancel()
             #if os(iOS)
             canvasBridge.canvas?.cancelFingers()
             #endif
@@ -1259,7 +1288,34 @@ public final class RemoteSession: Identifiable {
         }
     }
 
+    @ObservationIgnored private var coverRecovery: Task<Void, Never>?
+
+    #if os(iOS)
+    private func scheduleCoverRecovery() {
+        coverRecovery?.cancel()
+        guard devicePosture == .folded, computer.kind.isApple else { return }
+        coverRecovery = Task { [weak self] in
+            for delay in [180, 950, 1800] {
+                do { try await Task.sleep(for: .milliseconds(delay)) } catch { return }
+                guard let self, self.isConnected, !self.hasEnded,
+                      self.devicePosture == .folded, let canvas = self.canvasBridge.canvas,
+                      canvas.window != nil else { return }
+                canvas.setNeedsLayout()
+                canvas.layoutIfNeeded()
+                let frames = self.engine.isHighPerformanceMode
+                    ? self.engine.videoBandRenderer.frameCommitCount
+                    : self.engine.framebufferPresenter.presentedFrameCount
+                if frames > 0 { return }
+                await self.engine.refreshInitialPicture()
+            }
+        }
+    }
+    #endif
+
     private func didConnect() {
+        #if os(iOS)
+        scheduleCoverRecovery()
+        #endif
         connectedAt = .now
         if desktopSizeAtConnect == nil, remoteSize.width > 0 {
             desktopSizeAtConnect = remoteSize
@@ -1269,6 +1325,11 @@ public final class RemoteSession: Identifiable {
             if pending.username != computer.username {
                 computer.username = pending.username
                 if isSaved { library.update(computer.id) { $0.username = pending.username } }
+            }
+            if pending.remember, !isSaved, canRememberLocalLogin, !pending.password.isEmpty {
+                computer = library.add(computer)
+                isSaved = true
+                quickCredentials = nil
             }
             if pending.remember, isSaved {
                 try? credentials.setPassword(pending.password, for: computer.id)
@@ -2299,7 +2360,7 @@ public final class RemoteSession: Identifiable {
         let name = UIDevice.current.name
         #endif
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? "OpenScreens" : trimmed
+        return trimmed.isEmpty ? "DuoR" : trimmed
     }
 
     static func configuration(for computer: Computer) -> VNCConfiguration {
@@ -2332,7 +2393,7 @@ public final class RemoteSession: Identifiable {
         // Which of the Mac's displays One Display shows.
         configuration.preferredDisplayID = settings.preferredDisplayID
         // What the remote Mac lists the displays it creates as.
-        configuration.virtualDisplayName = "OpenScreens Display"
+        configuration.virtualDisplayName = "DuoR Display"
         // And what it calls this device when it asks whoever is at it to
         // share their screen.
         configuration.viewerName = viewerName

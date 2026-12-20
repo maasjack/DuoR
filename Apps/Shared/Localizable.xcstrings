@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "Keyboard and Trackpad" : {"localizations":{"zh-Hans":{"stringUnit":{"state":"translated","value":"键盘与触摸板"}}}},
+    "Restore Keyboard" : {"localizations":{"zh-Hans":{"stringUnit":{"state":"translated","value":"恢复键盘"}}}},
+    "Expand Trackpad" : {"localizations":{"zh-Hans":{"stringUnit":{"state":"translated","value":"放大触摸板"}}}},
     "%@" : {
       "localizations" : {
         "zh-Hans" : {
@@ -201,32 +204,32 @@
         }
       }
     },
-    "%@ is not presenting the certificate OpenScreens trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the certificate changed." : {
+    "%@ is not presenting the certificate DuoR trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the certificate changed." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@出示的不是OpenScreens之前信任的证书。可能有人在拦截连接，或者它的屏幕共享被重新设置过。只有在你知道证书为何更改时才继续。"
+            "value" : "%@出示的不是DuoR之前信任的证书。可能有人在拦截连接，或者它的屏幕共享被重新设置过。只有在你知道证书为何更改时才继续。"
           }
         }
       }
     },
-    "%@ is not presenting the key OpenScreens trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the key changed." : {
+    "%@ is not presenting the key DuoR trusted before. Someone may be intercepting the connection, or its screen sharing was set up again. Continue only if you know why the key changed." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@出示的不是OpenScreens之前信任的密钥。可能有人在拦截连接，或者它的屏幕共享被重新设置过。只有在你知道密钥为何更改时才继续。"
+            "value" : "%@出示的不是DuoR之前信任的密钥。可能有人在拦截连接，或者它的屏幕共享被重新设置过。只有在你知道密钥为何更改时才继续。"
           }
         }
       }
     },
-    "%@ is not presenting the key OpenScreens trusted before. Someone may be intercepting the connection, or the server was set up again. Continue only if you know why the key changed." : {
+    "%@ is not presenting the key DuoR trusted before. Someone may be intercepting the connection, or the server was set up again. Continue only if you know why the key changed." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@出示的不是OpenScreens之前信任的密钥。可能有人在拦截连接，或者服务器被重新设置过。只有在你知道密钥为何更改时才继续。"
+            "value" : "%@出示的不是DuoR之前信任的密钥。可能有人在拦截连接，或者服务器被重新设置过。只有在你知道密钥为何更改时才继续。"
           }
         }
       }
@@ -279,13 +282,13 @@
         }
       }
     },
-    "%@ was saved by a newer version of OpenScreens, which this version cannot read." : {
+    "%@ was saved by a newer version of DuoR, which this version cannot read." : {
       "comment" : "A list of trusted servers, by its name.",
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@由更新版本的OpenScreens保存，此版本无法读取。"
+            "value" : "%@由更新版本的DuoR保存，此版本无法读取。"
           }
         }
       }
@@ -775,12 +778,12 @@
         }
       }
     },
-    "An access token lets OpenScreens read the list of devices in your tailnet, and nothing else is asked of it. Leave the tailnet as “-” to use the one the token belongs to. Access tokens expire after at most 90 days; an OAuth client does not." : {
+    "An access token lets DuoR read the list of devices in your tailnet, and nothing else is asked of it. Leave the tailnet as “-” to use the one the token belongs to. Access tokens expire after at most 90 days; an OAuth client does not." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "访问令牌只用于让OpenScreens读取你tailnet中的设备列表，不会用于其他用途。将tailnet保留为“-”即可使用令牌所属的tailnet。访问令牌最长90天后过期；OAuth客户端不会过期。"
+            "value" : "访问令牌只用于让DuoR读取你tailnet中的设备列表，不会用于其他用途。将tailnet保留为“-”即可使用令牌所属的tailnet。访问令牌最长90天后过期；OAuth客户端不会过期。"
           }
         }
       }
@@ -915,12 +918,12 @@
         }
       }
     },
-    "Backups contain your computers and their settings, never passwords. OpenScreens also keeps a daily automatic backup on this device." : {
+    "Backups contain your computers and their settings, never passwords. DuoR also keeps a daily automatic backup on this device." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "备份包含你的电脑及其设置，绝不包含密码。OpenScreens还会每天在此设备上自动备份一次。"
+            "value" : "备份包含你的电脑及其设置，绝不包含密码。DuoR还会每天在此设备上自动备份一次。"
           }
         }
       }
@@ -2089,12 +2092,12 @@
         }
       }
     },
-    "Downloading OpenScreens %@" : {
+    "Downloading DuoR %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在下载OpenScreens %@"
+            "value" : "正在下载DuoR %@"
           }
         }
       }
@@ -3103,22 +3106,22 @@
         }
       }
     },
-    "Installing OpenScreens %@" : {
+    "Installing DuoR %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在安装OpenScreens %@"
+            "value" : "正在安装DuoR %@"
           }
         }
       }
     },
-    "Installing. OpenScreens will open again by itself." : {
+    "Installing. DuoR will open again by itself." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在安装。OpenScreens会自动重新打开。"
+            "value" : "正在安装。DuoR会自动重新打开。"
           }
         }
       }
@@ -3153,12 +3156,12 @@
         }
       }
     },
-    "It's asking for a password. OpenScreens can type the one you signed in with and press Return." : {
+    "It's asking for a password. DuoR can type the one you signed in with and press Return." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "它正在要求输入密码。OpenScreens可以输入你登录时使用的密码，然后按下Return键。"
+            "value" : "它正在要求输入密码。DuoR可以输入你登录时使用的密码，然后按下Return键。"
           }
         }
       }
@@ -3527,12 +3530,12 @@
         }
       }
     },
-    "Listens on localhost (127.0.0.1) only so local tools can list, search, add and edit computers or open sessions. Passwords never leave OpenScreens, and requests are refused while the app is locked." : {
+    "Listens on localhost (127.0.0.1) only so local tools can list, search, add and edit computers or open sessions. Passwords never leave DuoR, and requests are refused while the app is locked." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "仅在本地回环地址（127.0.0.1）上监听，以便本地工具列出、搜索、添加和编辑电脑或打开会话。密码绝不会离开 OpenScreens，且在 App 锁定时会拒绝所有请求。"
+            "value" : "仅在本地回环地址（127.0.0.1）上监听，以便本地工具列出、搜索、添加和编辑电脑或打开会话。密码绝不会离开 DuoR，且在 App 锁定时会拒绝所有请求。"
           }
         }
       }
@@ -4531,148 +4534,148 @@
         }
       }
     },
-    "OpenScreens" : {
+    "DuoR" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens"
+            "value" : "DuoR"
           }
         }
       }
     },
-    "OpenScreens %@" : {
+    "DuoR %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens %@"
+            "value" : "DuoR %@"
           }
         }
       }
     },
-    "OpenScreens %@ is available" : {
+    "DuoR %@ is available" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens %@现已推出"
+            "value" : "DuoR %@现已推出"
           }
         }
       }
     },
-    "OpenScreens %@ is ready to install" : {
+    "DuoR %@ is ready to install" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens %@已准备好安装"
+            "value" : "DuoR %@已准备好安装"
           }
         }
       }
     },
-    "OpenScreens %@ is the newest version there is." : {
+    "DuoR %@ is the newest version there is." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens %@是目前的最新版本。"
+            "value" : "DuoR %@是目前的最新版本。"
           }
         }
       }
     },
-    "OpenScreens Help" : {
+    "DuoR Help" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens帮助"
+            "value" : "DuoR帮助"
           }
         }
       }
     },
-    "OpenScreens Is Locked" : {
+    "DuoR Is Locked" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens已锁定"
+            "value" : "DuoR已锁定"
           }
         }
       }
     },
-    "OpenScreens Library" : {
+    "DuoR Library" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens资料库"
+            "value" : "DuoR资料库"
           }
         }
       }
     },
-    "OpenScreens closes and opens again." : {
+    "DuoR closes and opens again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens会关闭并重新打开。"
+            "value" : "DuoR会关闭并重新打开。"
           }
         }
       }
     },
-    "OpenScreens closes and opens again. The %lld sessions that are open will be disconnected." : {
+    "DuoR closes and opens again. The %lld sessions that are open will be disconnected." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens会关闭并重新打开。正在进行的%lld个会话将断开连接。"
+            "value" : "DuoR会关闭并重新打开。正在进行的%lld个会话将断开连接。"
           }
         }
       }
     },
-    "OpenScreens closes and opens again. The session that is open will be disconnected." : {
+    "DuoR closes and opens again. The session that is open will be disconnected." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens会关闭并重新打开。正在进行的会话将断开连接。"
+            "value" : "DuoR会关闭并重新打开。正在进行的会话将断开连接。"
           }
         }
       }
     },
-    "OpenScreens creates an Ed25519 key and keeps it in your keychain." : {
+    "DuoR creates an Ed25519 key and keeps it in your keychain." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens会创建一个Ed25519密钥，并将其保存在你的钥匙串中。"
+            "value" : "DuoR会创建一个Ed25519密钥，并将其保存在你的钥匙串中。"
           }
         }
       }
     },
-    "OpenScreens has not connected to %@ before. To be sure it is the right server, compare this fingerprint with the one the server reports for its %@ key." : {
+    "DuoR has not connected to %@ before. To be sure it is the right server, compare this fingerprint with the one the server reports for its %@ key." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "OpenScreens has not connected to %1$@ before. To be sure it is the right server, compare this fingerprint with the one the server reports for its %2$@ key."
+            "value" : "DuoR has not connected to %1$@ before. To be sure it is the right server, compare this fingerprint with the one the server reports for its %2$@ key."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens以前没有连接过%1$@。为确保它是正确的服务器，请将此指纹与服务器为其%2$@密钥报告的指纹进行比较。"
+            "value" : "DuoR以前没有连接过%1$@。为确保它是正确的服务器，请将此指纹与服务器为其%2$@密钥报告的指纹进行比较。"
           }
         }
       }
     },
-    "OpenScreens is free and open source" : {
+    "DuoR is free and open source" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens免费且开源"
+            "value" : "DuoR免费且开源"
           }
         }
       }
@@ -4687,22 +4690,22 @@
         }
       }
     },
-    "OpenScreens is not allowed to use your local network, so it cannot reach computers on it." : {
+    "DuoR is not allowed to use your local network, so it cannot reach computers on it." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens未获准使用你的本地网络，因此无法访问其中的电脑。"
+            "value" : "DuoR未获准使用你的本地网络，因此无法访问其中的电脑。"
           }
         }
       }
     },
-    "OpenScreens is released under the GNU General Public License, version 3 or later. It is an independent project and is not affiliated with Apple Inc. or any other remote-desktop vendor." : {
+    "DuoR is released under the GNU General Public License, version 3 or later. It is an independent project and is not affiliated with Apple Inc. or any other remote-desktop vendor." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens依据GNU通用公共许可证第3版或更高版本发布。它是一个独立项目，与Apple Inc.或任何其他远程桌面厂商均无关联。"
+            "value" : "DuoR依据GNU通用公共许可证第3版或更高版本发布。它是一个独立项目，与Apple Inc.或任何其他远程桌面厂商均无关联。"
           }
         }
       }
@@ -4717,12 +4720,12 @@
         }
       }
     },
-    "OpenScreens needs access to your local network to find computers on it. You can still connect by typing an address." : {
+    "DuoR needs access to your local network to find computers on it. You can still connect by typing an address." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens需要访问你的本地网络才能找到其中的电脑。你仍然可以通过键入地址来连接。"
+            "value" : "DuoR需要访问你的本地网络才能找到其中的电脑。你仍然可以通过键入地址来连接。"
           }
         }
       }
@@ -5037,12 +5040,12 @@
         }
       }
     },
-    "Preparing OpenScreens %@" : {
+    "Preparing DuoR %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在准备OpenScreens %@"
+            "value" : "正在准备DuoR %@"
           }
         }
       }
@@ -5207,22 +5210,22 @@
         }
       }
     },
-    "Quit OpenScreens" : {
+    "Quit DuoR" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出OpenScreens"
+            "value" : "退出DuoR"
           }
         }
       }
     },
-    "Quit OpenScreens to finish. It opens again by itself." : {
+    "Quit DuoR to finish. It opens again by itself." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "退出OpenScreens以完成安装。它会自动重新打开。"
+            "value" : "退出DuoR以完成安装。它会自动重新打开。"
           }
         }
       }
@@ -5383,6 +5386,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "记住每个屏幕的样子"
+          }
+        }
+      }
+    },
+    "Save this computer and remember the password" : {
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存这台电脑并记住密码"
           }
         }
       }
@@ -6297,12 +6310,12 @@
         }
       }
     },
-    "Show OpenScreens in the Menu Bar" : {
+    "Show DuoR in the Menu Bar" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在菜单栏中显示OpenScreens"
+            "value" : "在菜单栏中显示DuoR"
           }
         }
       }
@@ -6943,12 +6956,12 @@
         }
       }
     },
-    "That doesn't look like an address OpenScreens can connect to." : {
+    "That doesn't look like an address DuoR can connect to." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这看起来不像是OpenScreens可以连接的地址。"
+            "value" : "这看起来不像是DuoR可以连接的地址。"
           }
         }
       }
@@ -6973,12 +6986,12 @@
         }
       }
     },
-    "That file is not an OpenScreens library backup." : {
+    "That file is not a DuoR library backup." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "该文件不是OpenScreens资料库备份。"
+            "value" : "该文件不是DuoR资料库备份。"
           }
         }
       }
@@ -7283,12 +7296,12 @@
         }
       }
     },
-    "The computer passed the connection on to another server, which OpenScreens cannot follow yet." : {
+    "The computer passed the connection on to another server, which DuoR cannot follow yet." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台电脑把连接转给了另一台服务器，OpenScreens目前还无法跟随。"
+            "value" : "这台电脑把连接转给了另一台服务器，DuoR目前还无法跟随。"
           }
         }
       }
@@ -7323,22 +7336,22 @@
         }
       }
     },
-    "The computer sent something OpenScreens could not read: %@." : {
+    "The computer sent something DuoR could not read: %@." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台电脑发送了OpenScreens无法读取的内容：%@。"
+            "value" : "这台电脑发送了DuoR无法读取的内容：%@。"
           }
         }
       }
     },
-    "The computer turned down the security OpenScreens offered." : {
+    "The computer turned down the security DuoR offered." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台电脑拒绝了OpenScreens提供的安全机制。"
+            "value" : "这台电脑拒绝了DuoR提供的安全机制。"
           }
         }
       }
@@ -7513,12 +7526,12 @@
         }
       }
     },
-    "The library in iCloud was saved by a newer version of OpenScreens. Update OpenScreens on this device to keep it in sync." : {
+    "The library in iCloud was saved by a newer version of DuoR. Update DuoR on this device to keep it in sync." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud中的资料库由更新版本的OpenScreens保存。请在此设备上更新OpenScreens以保持同步。"
+            "value" : "iCloud中的资料库由更新版本的DuoR保存。请在此设备上更新DuoR以保持同步。"
           }
         }
       }
@@ -7665,12 +7678,12 @@
         }
       }
     },
-    "The server and OpenScreens have no SSH algorithms in common. The server may only offer RSA host keys or legacy ciphers." : {
+    "The server and DuoR have no SSH algorithms in common. The server may only offer RSA host keys or legacy ciphers." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "服务器与OpenScreens没有共同支持的SSH算法。服务器可能只提供RSA主机密钥或旧式加密算法。"
+            "value" : "服务器与DuoR没有共同支持的SSH算法。服务器可能只提供RSA主机密钥或旧式加密算法。"
           }
         }
       }
@@ -8025,12 +8038,12 @@
         }
       }
     },
-    "This computer asks for a Remote Desktop licence, which OpenScreens cannot present yet. Windows that is not a Remote Desktop server needs none." : {
+    "This computer asks for a Remote Desktop licence, which DuoR cannot present yet. Windows that is not a Remote Desktop server needs none." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "这台电脑要求远程桌面许可证，OpenScreens目前还无法提供。不是远程桌面服务器的Windows不需要许可证。"
+            "value" : "这台电脑要求远程桌面许可证，DuoR目前还无法提供。不是远程桌面服务器的Windows不需要许可证。"
           }
         }
       }
@@ -8879,12 +8892,12 @@
         }
       }
     },
-    "Welcome to OpenScreens" : {
+    "Welcome to DuoR" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "欢迎使用OpenScreens"
+            "value" : "欢迎使用DuoR"
           }
         }
       }
@@ -8909,32 +8922,32 @@
         }
       }
     },
-    "What's New in OpenScreens %@" : {
+    "What's New in DuoR %@" : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "OpenScreens %@的新功能"
+            "value" : "DuoR %@的新功能"
           }
         }
       }
     },
-    "When it is ready you are asked before OpenScreens closes, because a session is open." : {
+    "When it is ready you are asked before DuoR closes, because a session is open." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "准备就绪后，由于有会话正在进行，OpenScreens会在关闭前询问你。"
+            "value" : "准备就绪后，由于有会话正在进行，DuoR会在关闭前询问你。"
           }
         }
       }
     },
-    "When it is ready, OpenScreens closes and opens again." : {
+    "When it is ready, DuoR closes and opens again." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "准备就绪后，OpenScreens会关闭并重新打开。"
+            "value" : "准备就绪后，DuoR会关闭并重新打开。"
           }
         }
       }
@@ -9029,22 +9042,22 @@
         }
       }
     },
-    "Without this list OpenScreens cannot tell whether a server's key has changed, so it will not connect over SSH. A new list starts empty: you are shown each server's key again the next time you connect, and should check it as you did the first time. The old list is kept as a file beside the new one." : {
+    "Without this list DuoR cannot tell whether a server's key has changed, so it will not connect over SSH. A new list starts empty: you are shown each server's key again the next time you connect, and should check it as you did the first time. The old list is kept as a file beside the new one." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有此列表，OpenScreens就无法判断服务器的密钥是否已更改，因此不会通过SSH连接。新列表一开始是空的：下次连接时会再次向你显示每台服务器的密钥，你应像第一次那样核对。旧列表会作为文件保留在新列表旁边。"
+            "value" : "没有此列表，DuoR就无法判断服务器的密钥是否已更改，因此不会通过SSH连接。新列表一开始是空的：下次连接时会再次向你显示每台服务器的密钥，你应像第一次那样核对。旧列表会作为文件保留在新列表旁边。"
           }
         }
       }
     },
-    "Without this list OpenScreens cannot tell whether one of these computers has changed its certificate or key, so it will not connect to them. A new list starts empty, and the old one is kept as a file beside it." : {
+    "Without this list DuoR cannot tell whether one of these computers has changed its certificate or key, so it will not connect to them. A new list starts empty, and the old one is kept as a file beside it." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有此列表，OpenScreens就无法判断这些电脑是否更改了证书或密钥，因此不会连接到它们。新列表一开始是空的，旧列表会作为文件保留在它旁边。"
+            "value" : "没有此列表，DuoR就无法判断这些电脑是否更改了证书或密钥，因此不会连接到它们。新列表一开始是空的，旧列表会作为文件保留在它旁边。"
           }
         }
       }
@@ -9342,12 +9355,12 @@
         }
       }
     },
-    "iCloud has no room left for the OpenScreens library, so recent changes were not uploaded. Nothing on this device was changed." : {
+    "iCloud has no room left for the DuoR library, so recent changes were not uploaded. Nothing on this device was changed." : {
       "localizations" : {
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iCloud已没有空间存放OpenScreens资料库，因此最近的更改未上传。此设备上的内容未做任何更改。"
+            "value" : "iCloud已没有空间存放DuoR资料库，因此最近的更改未上传。此设备上的内容未做任何更改。"
           }
         }
       }

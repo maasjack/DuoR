@@ -87,7 +87,7 @@ struct WhatsNewSheet: View {
 
     private var title: String {
         guard let newest = entries.first else { return String(localized: "What's New") }
-        return String(localized: "What's New in OpenScreens \(newest.version.description)")
+        return String(localized: "What's New in DuoR \(newest.version.description)")
     }
 
     var body: some View {
@@ -244,7 +244,7 @@ struct UpdateBannerContent: View {
             }
             .glassProminentButtonStyle()
         case .installing where model.updates.isWaitingForQuit:
-            Button("Quit OpenScreens") {
+            Button("Quit DuoR") {
                 NSApp.terminate(nil)
             }
             .glassProminentButtonStyle()
@@ -303,7 +303,7 @@ struct UpdateSheet: View {
         HStack(spacing: 16) {
             AppIconImage(size: 64)
             VStack(alignment: .leading, spacing: 4) {
-                Text("OpenScreens \(release.version)")
+                Text("DuoR \(release.version)")
                     .font(.title2.weight(.semibold))
                 Text(UpdateWording.facts(about: release, current: model.updates.currentVersion))
                     .font(.callout)
@@ -392,7 +392,7 @@ struct UpdateSheet: View {
             HStack(spacing: 10) {
                 ProgressView()
                     .controlSize(.small)
-                Text("Installing. OpenScreens will open again by itself.")
+                Text("Installing. DuoR will open again by itself.")
                     .font(.callout)
                 Spacer()
             }
@@ -462,7 +462,7 @@ struct UpdateSheet: View {
                 AppIconImage(size: 64)
                 Text("You're up to date")
                     .font(.headline)
-                Text("OpenScreens \(model.updates.currentVersion) is the newest version there is.")
+                Text("DuoR \(model.updates.currentVersion) is the newest version there is.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -552,11 +552,11 @@ struct UpdatesSettingsPane: View {
 enum UpdateWording {
     static func title(for phase: UpdateModel.Phase, release: UpdateModel.Release) -> String {
         switch phase {
-        case .downloading: String(localized: "Downloading OpenScreens \(release.version)")
-        case .preparing: String(localized: "Preparing OpenScreens \(release.version)")
-        case .readyToInstall: String(localized: "OpenScreens \(release.version) is ready to install")
-        case .installing: String(localized: "Installing OpenScreens \(release.version)")
-        default: String(localized: "OpenScreens \(release.version) is available")
+        case .downloading: String(localized: "Downloading DuoR \(release.version)")
+        case .preparing: String(localized: "Preparing DuoR \(release.version)")
+        case .readyToInstall: String(localized: "DuoR \(release.version) is ready to install")
+        case .installing: String(localized: "Installing DuoR \(release.version)")
+        default: String(localized: "DuoR \(release.version) is available")
         }
     }
 
@@ -566,7 +566,7 @@ enum UpdateWording {
         switch phase {
         case .readyToInstall: String(localized: "The app closes and opens again.")
         case .installing where isWaitingForQuit:
-            String(localized: "Quit OpenScreens to finish. It opens again by itself.")
+            String(localized: "Quit DuoR to finish. It opens again by itself.")
         case .installing: String(localized: "The app will open again by itself.")
         default:
             current.isEmpty
@@ -611,15 +611,15 @@ enum UpdateWording {
     /// checked.
     static func whatFollows(connectedSessions: Int) -> String {
         connectedSessions == 0
-            ? String(localized: "When it is ready, OpenScreens closes and opens again.")
-            : String(localized: "When it is ready you are asked before OpenScreens closes, because a session is open.")
+            ? String(localized: "When it is ready, DuoR closes and opens again.")
+            : String(localized: "When it is ready you are asked before DuoR closes, because a session is open.")
     }
 
     static func relaunchWarning(connectedSessions: Int) -> String {
         switch connectedSessions {
-        case 0: String(localized: "OpenScreens closes and opens again.")
-        case 1: String(localized: "OpenScreens closes and opens again. The session that is open will be disconnected.")
-        default: String(localized: "OpenScreens closes and opens again. The \(connectedSessions) sessions that are open will be disconnected.")
+        case 0: String(localized: "DuoR closes and opens again.")
+        case 1: String(localized: "DuoR closes and opens again. The session that is open will be disconnected.")
+        default: String(localized: "DuoR closes and opens again. The \(connectedSessions) sessions that are open will be disconnected.")
         }
     }
 
@@ -630,7 +630,7 @@ enum UpdateWording {
         switch phase {
         case .checking: return String(localized: "Checking for updates…")
         case .failed: return String(localized: "The last check did not go through")
-        default: return current.isEmpty ? "OpenScreens" : "OpenScreens \(current)"
+        default: return current.isEmpty ? "DuoR" : "DuoR \(current)"
         }
     }
 

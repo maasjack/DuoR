@@ -26,7 +26,7 @@ TEAM=$(sed -n 's/^DEVELOPMENT_TEAM *= *//p' Config/Signing.xcconfig | head -1)
 
 echo "Archiving..."
 xcodebuild archive \
-    -project OpenScreens.xcodeproj -scheme "OpenScreens iOS" -configuration Release \
+    -project DuoR.xcodeproj -scheme "DuoR iOS" -configuration Release \
     -destination "generic/platform=iOS" \
     -archivePath "$WORK/OpenScreens.xcarchive" \
     -allowProvisioningUpdates "$@" -quiet

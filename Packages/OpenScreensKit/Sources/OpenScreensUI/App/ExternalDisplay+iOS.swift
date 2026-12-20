@@ -136,7 +136,7 @@ struct ExternalDisplayRoot: View {
             } else {
                 status(
                     symbol: "macbook.and.iphone",
-                    title: "OpenScreens",
+                    title: "DuoR",
                     detail: String(localized: "Choose a computer on your \(device) to show it here."))
             }
         }

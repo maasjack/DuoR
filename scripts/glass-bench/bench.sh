@@ -105,8 +105,8 @@ build() {
   local tree="$1" label="$2"
   mkdir -p "$BUILDS/$label"
   ( cd "$tree" && xcodebuild build \
-      -project OpenScreens.xcodeproj \
-      -scheme "OpenScreens" \
+      -project DuoR.xcodeproj \
+      -scheme "DuoR" \
       -configuration Debug \
       -destination "platform=macOS" \
       -derivedDataPath "$BUILDS/$label" \
@@ -135,7 +135,7 @@ start_stimulus() {
 # never the ones the app is used with.
 session() {
   local label="$1" out="$2" quality="$3" seconds="$4"; shift 4
-  local app="$BUILDS/$label/Build/Products/Debug/OpenScreens.app"
+  local app="$BUILDS/$label/Build/Products/Debug/DuoR.app"
   if [[ ! -d "$app" ]]; then
     print -u2 "There is no build called $label: bench.sh build <tree> $label"
     return 1

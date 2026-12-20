@@ -1,67 +1,13 @@
-# Security
+# 安全说明
 
-OpenScreens handles sign-in details and gives control of other computers, so
-problems with it are taken seriously.
+通过 [DuoR 私密漏洞报告](https://github.com/maasjack/DuoR/security/advisories/new) 报告安全问题。请勿把口令、配对码、窗口截图、证书或原始设备日志发到公开 Issue。涉及未修改上游代码的事项也可通过 [OpenScreens 的安全渠道](https://github.com/burakgon/OpenScreens/security/advisories/new) 报告。
 
-## Reporting a vulnerability
+## 使用边界
 
-Please report it privately, through
-[GitHub's private vulnerability reporting](https://github.com/burakgon/OpenScreens/security/advisories/new),
-and not in a public issue.
+- 当前版本仅建议在可信、受控网络中自用。不要对公网开放助手 TCP 49573。仅在需要时运行，Mac 上尽量使用普通账户。
+- 辅助功能授权允许助手控制其他应用。仅键鼠开关关闭时，配对客户端仍能列出和切换窗口。退出助手才能停止两个服务。
+- 配对码相当于可重复使用的密钥。不要分享或留在剪贴板历史里。设备丢失或怀疑泄露时，在 Mac 端关闭键鼠开关并重置配对码，重新配对可信设备。仅在手机取消配对只清理该设备的本地记录。
+- 在共享设备上取消勾选记住密码。更换网络或设备后检查地址与身份，遇到证书或主机密钥变化提示时先核实。
+- 本仓库发布实验源码。请自行审阅并构建助手，避免授予来源不明的可执行文件辅助功能权限。
 
-Say what the problem is, how to reproduce it, and what an attacker gains.
-You will get an answer within a week. Once a fix is released the report is
-credited to you in the release notes, unless you would rather it was not.
-
-## What counts
-
-- Anything that lets someone else read or change what OpenScreens stores:
-  the library, saved passwords, SSH keys, trusted host keys.
-- Anything a malicious or compromised server can do to the device running
-  OpenScreens beyond showing a picture — crashes included.
-- Anything that weakens a protection the app claims: accepting an SSH host
-  key it should not, sending a secret where it should not go, leaving
-  unencrypted what is said to be encrypted.
-- Anything that gets the Mac app to install an update that is not a release
-  of this project.
-
-## How updates are protected
-
-The Mac app updates itself, with [Sparkle](https://sparkle-project.org),
-from the feed attached to this project's newest release on GitHub.
-
-- The feed has to be signed with the project's Ed25519 key, whose public
-  half is in the app. A feed that is not, or that was changed after it was
-  signed, is ignored.
-- The disk image has to be signed with that key too, and is checked before
-  it is opened.
-- The app in it is checked before it takes the place of the one installed:
-  a signed app is never replaced by one that is unsigned or whose signature
-  does not hold, nor by an older version.
-- Every release is notarised by Apple.
-
-The private half of the key is not on GitHub and not in this repository.
-Someone who took over the repository or its releases could keep copies of
-the app from hearing of a new version. They could not make one install
-anything that is not a release of this project.
-
-Sparkle leaves a way back for a project that has lost its key, and it is
-left open here. A copy of the app that has been offered nothing but feeds
-it could not verify for twenty days will read one, though only for where
-the download is: it shows none of what the feed says, asks before fetching
-anything, and takes the disk image only if that is signed with the
-project's key or with a Developer ID of the team that signed the app it
-would replace.
-
-## What is by design
-
-Standard and Full Quality sessions with a Mac do not encrypt the picture, the
-clipboard or sound; only signing in and typing are protected. Sessions with a
-VNC server that uses a VNC password encrypt nothing. The app says so in its
-statistics overlay and the README says how to protect such sessions. Reports
-that these sessions can be watched on the network describe the protocol, not
-a flaw in OpenScreens.
-
-## Supported versions
-
-Fixes go into the latest release.
+详见[本次风险审计](docs/RISK-AUDIT.md)。

@@ -1,5 +1,9 @@
 # Notices
 
+DuoR is an independent modification of OpenScreens 1.7.0 by maasjack,
+2026-12-19 through 2026-12-20. See [changes](DUOR-CHANGES.md).
+DuoR is distributed under GPL-3.0-or-later. Original notices follow.
+
 OpenScreens is free software: you can redistribute it and change it under
 the terms of the GNU General Public License as published by the Free
 Software Foundation, either version 3 of the License, or (at your option)

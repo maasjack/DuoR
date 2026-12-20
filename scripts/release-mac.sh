@@ -130,7 +130,7 @@ echo "Archiving OpenScreens ${VERSION} (${BUILD})..."
 # The packages are fetched into the work folder, which is also where
 # Sparkle's own tools for signing a release come from.
 xcodebuild archive \
-    -project OpenScreens.xcodeproj -scheme OpenScreens -configuration Release \
+    -project DuoR.xcodeproj -scheme DuoR -configuration Release \
     -destination "generic/platform=macOS" \
     -archivePath "$WORK/OpenScreens.xcarchive" \
     -clonedSourcePackagesDirPath "$WORK/packages" \
@@ -171,7 +171,7 @@ PLIST
     xcodebuild -exportArchive \
         -archivePath "$WORK/OpenScreens.xcarchive" \
         -exportOptionsPlist "$WORK/export.plist" -exportPath "$WORK/notarized"
-    APP="$WORK/notarized/OpenScreens.app"
+    APP="$WORK/notarized/DuoR.app"
 
     echo "Sending to Apple's notary service..."
     ditto -c -k --keepParent "$APP" "$WORK/OpenScreens.zip"
@@ -218,7 +218,7 @@ until xcodebuild -exportNotarizedApp \
     sleep 30
 done
 
-APP="$WORK/notarized/OpenScreens.app"
+APP="$WORK/notarized/DuoR.app"
 
 fi
 
